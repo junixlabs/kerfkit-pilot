@@ -24,6 +24,7 @@ classifiers = [
 ]
 dependencies = [
   "pyserial>=3.5",
+  "kerfkit @ git+https://github.com/junixlabs/kerfkit@v0.1.5",
 ]
 
 [project.optional-dependencies]
@@ -31,11 +32,15 @@ dev = ["pytest>=8"]
 
 [project.scripts]
 kerfkit-pilot = "kerfkit_pilot.cli:main"
+kerfkit-pilot-mcp = "kerfkit_pilot.mcp_server:main"
 
 [project.urls]
 Homepage = "https://github.com/junixlabs/kerfkit-pilot"
 Issues = "https://github.com/junixlabs/kerfkit-pilot/issues"
 Changelog = "https://github.com/junixlabs/kerfkit-pilot/blob/main/CHANGELOG.md"
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/kerfkit_pilot"]
